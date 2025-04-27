@@ -1,6 +1,16 @@
 class RecipesController < ApplicationController
   before_action :set_recipe, only: %i[ show edit update destroy ]
 
+  def validate_params
+    if params.empty?
+      render json: { error: "No params" }, status: :bad_request
+    end
+
+    unless params[:recipe].present?
+      render json: { error: "Recipe params missing" }, status: :bad_request
+    end
+  end
+
   # GET /recipes or /recipes.json
   def index
     @recipes = Recipe.all
@@ -32,6 +42,7 @@ class RecipesController < ApplicationController
         format.json { render json: @recipe.errors, status: :unprocessable_entity }
       end
     end
+    @recipe.validates_params
   end
 
   # PATCH/PUT /recipes/1 or /recipes/1.json
@@ -60,11 +71,11 @@ class RecipesController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_recipe
-      @recipe = Recipe.find(params.expect(:id))
+      @recipe = Recipe.find(params.require(:id))
     end
 
     # Only allow a list of trusted parameters through.
     def recipe_params
-      params.expect(recipe: [ :name, :ingredients, :made_by, :time, :instruction ])
+      params.require(:recipe).permit(:name, :ingredients, :made_by, :time, :instruction)
     end
 end
