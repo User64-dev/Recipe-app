@@ -42,7 +42,6 @@ class RecipesController < ApplicationController
         format.json { render json: @recipe.errors, status: :unprocessable_entity }
       end
     end
-    @recipe.validates_params
   end
 
   # PATCH/PUT /recipes/1 or /recipes/1.json
