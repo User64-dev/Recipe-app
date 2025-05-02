@@ -44,6 +44,7 @@ class RecipesController < ApplicationController
     end
   end
 
+
   # PATCH/PUT /recipes/1 or /recipes/1.json
   def update
     respond_to do |format|
